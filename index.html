@@ -131,8 +131,17 @@
 
   async function conectarWallet() {
     if (!window.ethereum) return alert("Por favor instala MetaMask.");
+    await window.ethereum.request({ method: "eth_requestAccounts" });
+    try {
+      await window.ethereum.request({
+        method: "wallet_switchEthereumChain",
+        params: [{ chainId: "0xaa36a7" }]
+      });
+    } catch (err) {
+      console.log("Cambio de red:", err);
+    }
+
     provider = new ethers.BrowserProvider(window.ethereum);
-    await provider.send("eth_requestAccounts", []);
     signer = await provider.getSigner();
     userAddress = await signer.getAddress();
     contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
@@ -141,7 +150,7 @@
     const info = document.getElementById("walletInfo");
     info.style.display = "block";
     info.innerText = `Conectado: ${userAddress.slice(0, 6)}...${userAddress.slice(-4)}`;
-    logMsg(`Wallet conectada correctamente: ${userAddress}`);
+    logMsg(`Wallet conectada en Sepolia: ${userAddress}`);
     await actualizarEstado();
   }
 
