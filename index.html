@@ -3,242 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reity SpA | DApp Tokenización Inmobiliaria (Sepolia)</title>
+  <title>Registro Inmutable de Títulos Académicos | BCY0010</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
   <style>
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
-    .container { max-width: 960px; margin: auto; }
-    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 15px; margin-bottom: 20px; }
-    h1 { font-size: 22px; color: #38bdf8; margin: 0; }
-    .badge { background: #1e293b; border: 1px solid #38bdf8; padding: 6px 12px; border-radius: 6px; font-size: 13px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
-    .card h2 { font-size: 16px; color: #7dd3fc; margin-top: 0; border-bottom: 1px solid #334155; padding-bottom: 8px; }
-    .stat { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; }
-    .stat strong { color: #e2e8f0; }
-    input { width: 100%; box-sizing: border-box; padding: 8px; margin: 6px 0 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
-    button { width: 100%; padding: 10px; border: none; border-radius: 6px; background: #0284c7; color: #fff; font-weight: bold; cursor: pointer; margin-top: 4px; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 21px; color: #38bdf8; margin: 0 0 4px 0; }
+    .subtitle { font-size: 12px; color: #94a3b8; }
+    .badges { display: flex; gap: 10px; align-items: center; }
+    .badge {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .badge.green { border-color: #10b981; color: #34d399; font-weight: bold; }
+    .status-panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #334155;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { color: #94a3b8; }
+    .stat-val { color: #f8fafc; font-weight: bold; }
+    .stat-val.ok { color: #34d399; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 15px;
+      color: #7dd3fc;
+      margin: 0 0 8px 0;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 6px;
+    }
+    .desc { font-size: 12px; color: #cbd5e1; margin: 0 0 10px 0; line-height: 1.4; }
+    label { font-size: 11.5px; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 9px;
+      border-radius: 5px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-family: monospace;
+    }
+    button {
+      width: 100%;
+      padding: 9px;
+      border: none;
+      border-radius: 5px;
+      background: #0284c7;
+      color: #fff;
+      font-weight: bold;
+      font-size: 12.5px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
     button:hover { background: #0369a1; }
-    button.secondary { background: #475569; }
     button.success { background: #059669; }
-    #log { background: #020617; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; max-height: 180px; overflow-y: auto; color: #34d399; }
+    button.success:hover { background: #047857; }
+    button.danger { background: #dc2626; }
+    button.danger:hover { background: #b91c1c; }
+    button.secondary { background: #475569; margin-bottom: 4px; }
+    .result-box {
+      background: #0f172a;
+      border: 1px solid #10b981;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+    .res-badge {
+      display: inline-block;
+      background: #064e3b;
+      color: #34d399;
+      border: 1px solid #10b981;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 11px;
+    }
+    .check-list {
+      margin-top: 10px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .ok-tag { color: #34d399; font-weight: bold; }
+    .log-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .log-card h2 { font-size: 14px; color: #7dd3fc; margin: 0 0 8px 0; }
+    #log {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      max-height: 180px;
+      overflow-y: auto;
+      color: #34d399;
+    }
   </style>
 </head>
 <body>
 <div class="container">
   <header>
     <div>
-      <h1>Reity SpA — Tokenización Inmobiliaria (Blockchain Sepolia)</h1>
-      <small style="color:#94a3b8;">Ley Fintec N° 21.521 | NCG 502 CMF | Tokens RTY-01</small>
+      <h1>Registro Inmutable de Títulos Académicos — DApp Institucional</h1>
+      <div class="subtitle">Smart Contract: AcademicCertificates.sol | Ethereum Sepolia Testnet | Ley N° 19.628 &amp; Ley N° 21.542 (BCY0010)</div>
     </div>
-    <div>
-      <button id="btnConectar" onclick="conectarWallet()">Conectar MetaMask</button>
-      <div id="walletInfo" class="badge" style="display:none; margin-top:6px;"></div>
-    </div>
-  </header>
-
-  <div class="card" style="margin-bottom:20px;">
-    <h2>Estado del Activo en Blockchain (Lectura en Tiempo Real)</h2>
-    <div class="grid" style="margin-bottom:0;">
-      <div>
-        <div class="stat"><span>Activo Subyacente:</span><strong id="stNombre">-</strong></div>
-        <div class="stat"><span>Estado del Acuerdo:</span><strong id="stActivo">-</strong></div>
-        <div class="stat"><span>Tokens Disponibles:</span><strong id="stTokens">-</strong></div>
-      </div>
-      <div>
-        <div class="stat"><span>Valor UF (Oráculo BCCh):</span><strong id="stUF">-</strong></div>
-        <div class="stat"><span>Mis Tokens RTY-01:</span><strong id="stMisTokens">0</strong></div>
-        <div class="stat"><span>Mis Dividendos Pendientes:</span><strong id="stMisDiv">0 ETH</strong></div>
-      </div>
-      <div>
-        <div class="stat"><span>Votos DAO (Aprobar Venta):</span><strong id="stVotosSi">0</strong></div>
-        <div class="stat"><span>Votos DAO (Rechazar Venta):</span><strong id="stVotosNo">0</strong></div>
-        <button class="secondary" onclick="actualizarEstado()">Refrescar Estado</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <h2>1. Firma Digital de Inicio (Admin)</h2>
-      <p style="font-size:13px; color:#cbd5e1;">Activa los términos y condiciones del contrato inteligente mediante firma digital del administrador.</p>
-      <button class="success" onclick="iniciarAcuerdo()">Firmar e Iniciar Emisión</button>
-    </div>
-
-    <div class="card">
-      <h2>2. Compra Primaria de Tokens</h2>
-      <p style="font-size:13px; color:#cbd5e1;">Precio: <strong>0.00001 ETH</strong> por token fraccionado.</p>
-      <input type="number" id="inpCantidadCompra" placeholder="Cantidad de tokens (ej. 10)" min="1" />
-      <button onclick="comprarTokens()">Comprar Tokens RTY-01</button>
-    </div>
-
-    <div class="card">
-      <h2>3. Oráculo (UF + Arriendo Mensual)</h2>
-      <input type="number" id="inpUF" placeholder="Valor UF en CLP (ej. 38550)" />
-      <input type="text" id="inpArriendo" placeholder="Arriendo recaudado en ETH (ej. 0.0001)" />
-      <button onclick="ejecutarOraculo()">Actualizar Oráculo y Prorratear</button>
-    </div>
-
-    <div class="card">
-      <h2>4. Distribución de Rentas</h2>
-      <p style="font-size:13px; color:#cbd5e1;">Retira los dividendos prorrateados acreditados a tu billetera.</p>
-      <button class="success" onclick="reclamarDividendos()">Reclamar Dividendos a Wallet</button>
-    </div>
-
-    <div class="card">
-      <h2>5. Mercado Secundario (Comisión 0,595%)</h2>
-      <input type="text" id="inpVendedor" placeholder="Dirección wallet del vendedor (0x...)" />
-      <input type="number" id="inpCantSec" placeholder="Cantidad de tokens a comprar" min="1" />
-      <button onclick="comprarSecundario()">Comprar en Mercado Secundario</button>
-    </div>
-
-    <div class="card">
-      <h2>6. Gobernanza DAO (Consulta Venta)</h2>
-      <p style="font-size:13px; color:#cbd5e1;">Votación interna ponderada por tenencia de tokens sobre liquidación del inmueble.</p>
-      <button onclick="votarDAO(true)">Votar: Aprobar Venta</button>
-      <button class="secondary" onclick="votarDAO(false)">Votar: Mantener Activo</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Registro Auditable de Transacciones (Hashes en Sepolia)</h2>
-    <div id="log">Esperando conexión con MetaMask...</div>
-  </div>
-</div>
-
-<script>
-  const CONTRACT_ADDRESS = "0xE549A8aDDB443C7e12f0b8E2Fa57c2e60B1C19cB";
-
-  const ABI = [
-    "function iniciarEmision() external",
-    "function comprarTokens(uint256 _cantidad) external payable",
-    "function actualizarOraculo(uint256 _nuevoValorUF) external payable",
-    "function reclamarDividendos() external",
-    "function comprarEnMercadoSecundario(address _vendedor, uint256 _cantidad) external payable",
-    "function votarConsultaDAO(bool _aprobarVenta) external",
-    "function obtenerEstadoGeneral() external view returns (string, bool, uint256, uint256, uint256, uint256, uint256)",
-    "function balanceTokens(address) external view returns (uint256)",
-    "function dividendosPendientes(address) external view returns (uint256)",
-    "function PRECIO_TOKEN_WEI() external view returns (uint256)"
-  ];
-
-  let provider, signer, contract, userAddress;
-
-  function logMsg(texto) {
-    const log = document.getElementById("log");
-    log.innerHTML = `[${new Date().toLocaleTimeString()}] ${texto}<br>` + log.innerHTML;
-  }
-
-  async function conectarWallet() {
-    if (!window.ethereum) return alert("Por favor instala MetaMask.");
-    await window.ethereum.request({ method: "eth_requestAccounts" });
-    try {
-      await window.ethereum.request({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId: "0xaa36a7" }]
-      });
-    } catch (err) {
-      console.log("Cambio de red:", err);
-    }
-
-    provider = new ethers.BrowserProvider(window.ethereum);
-    signer = await provider.getSigner();
-    userAddress = await signer.getAddress();
-    contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
-
-    document.getElementById("btnConectar").style.display = "none";
-    const info = document.getElementById("walletInfo");
-    info.style.display = "block";
-    info.innerText = `Conectado: ${userAddress.slice(0, 6)}...${userAddress.slice(-4)}`;
-    logMsg(`Wallet conectada en Sepolia: ${userAddress}`);
-    await actualizarEstado();
-  }
-
-  async function actualizarEstado() {
-    if (!contract) return;
-    const estado = await contract.obtenerEstadoGeneral();
-    const misTokens = await contract.balanceTokens(userAddress);
-    const misDiv = await contract.dividendosPendientes(userAddress);
-
-    document.getElementById("stNombre").innerText = estado[0];
-    document.getElementById("stActivo").innerText = estado[1] ? "ACTIVO (Firmado)" : "PENDIENTE DE FIRMA";
-    document.getElementById("stTokens").innerText = `${estado[3]} / ${estado[2]}`;
-    document.getElementById("stUF").innerText = `$${estado[4]} CLP`;
-    document.getElementById("stVotosSi").innerText = `${estado[5]} tokens`;
-    document.getElementById("stVotosNo").innerText = `${estado[6]} tokens`;
-    document.getElementById("stMisTokens").innerText = `${misTokens} RTY-01`;
-    document.getElementById("stMisDiv").innerText = `${ethers.formatEther(misDiv)} ETH`;
-  }
-
-  async function iniciarAcuerdo() {
-    try {
-      logMsg("Firmando inicio de acuerdo con MetaMask...");
-      const tx = await contract.iniciarEmision();
-      await tx.wait();
-      logMsg(`Acuerdo iniciado. Hash TX: ${tx.hash}`);
-      await actualizarEstado();
-    } catch (e) { logMsg(`Error: ${e.reason || e.message}`); }
-  }
-
-  async function comprarTokens() {
-    try {
-      const cant = BigInt(document.getElementById("inpCantidadCompra").value);
-      const precio = await contract.PRECIO_TOKEN_WEI();
-      const totalWei = cant * precio;
-      logMsg(`Enviando compra de ${cant} tokens (${ethers.formatEther(totalWei)} ETH)...`);
-      const tx = await contract.comprarTokens(cant, { value: totalWei });
-      await tx.wait();
-      logMsg(`Compra confirmada. Hash TX: ${tx.hash}`);
-      await actualizarEstado();
-    } catch (e) { logMsg(`Error: ${e.reason || e.message}`); }
-  }
-
-  async function ejecutarOraculo() {
-    try {
-      const uf = BigInt(document.getElementById("inpUF").value);
-      const arriendoEth = document.getElementById("inpArriendo").value || "0";
-      const arriendoWei = ethers.parseEther(arriendoEth);
-      logMsg(`Oráculo enviando UF=$${uf} y arriendo=${arriendoEth} ETH...`);
-      const tx = await contract.actualizarOraculo(uf, { value: arriendoWei });
-      await tx.wait();
-      logMsg(`Oráculo actualizado y dividendos prorrateados. Hash TX: ${tx.hash}`);
-      await actualizarEstado();
-    } catch (e) { logMsg(`Error: ${e.reason || e.message}`); }
-  }
-
-  async function reclamarDividendos() {
-    try {
-      logMsg("Solicitando retiro de dividendos...");
-      const tx = await contract.reclamarDividendos();
-      await tx.wait();
-      logMsg(`Dividendos transferidos a wallet. Hash TX: ${tx.hash}`);
-      await actualizarEstado();
-    } catch (e) { logMsg(`Error: ${e.reason || e.message}`); }
-  }
-
-  async function comprarSecundario() {
-    try {
-      const vendedor = document.getElementById("inpVendedor").value;
-      const cant = BigInt(document.getElementById("inpCantSec").value);
-      const precio = await contract.PRECIO_TOKEN_WEI();
-      const totalWei = cant * precio;
-      logMsg(`Ejecutando compra secundaria (comisión 0.595% aplicada)...`);
-      const tx = await contract.comprarEnMercadoSecundario(vendedor, cant, { value: totalWei });
-      await tx.wait();
-      logMsg(`Transferencia secundaria completada. Hash TX: ${tx.hash}`);
-      await actualizarEstado();
-    } catch (e) { logMsg(`Error: ${e.reason || e.message}`); }
-  }
-
-  async function votarDAO(aprueba) {
-    try {
-      logMsg(`Emitiendo voto DAO (${aprueba ? "Aprobar" : "Rechazar"})...`);
-      const tx = await contract.votarConsultaDAO(aprueba);
-      await tx.wait();
-      logMsg(`Voto DAO registrado en blockchain. Hash TX: ${tx.hash}`);
-      await actualizarEstado();
-    } catch (e) { logMsg(`Error: ${e.reason || e.message}`); }
-  }
-</script>
-</body>
-</html>
+    <div class="badges">
+      <div class="badge">Red: <strong>Sepolia (Chain ID: 11155111)</strong></div>
+      <button id="btnConectar" style="width:auto; margin:
